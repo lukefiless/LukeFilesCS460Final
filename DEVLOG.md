@@ -1,7 +1,7 @@
 # Development Log – The Torchbearer
 
-**Student Name:** ___________________________
-**Student ID:** ___________________________
+**Student Name:** Luke Files
+**Student ID:** 130150641
 
 > Instructions: Write at least four dated entries. Required entry types are marked below.
 > Two to five sentences per entry is sufficient. Write entries as you go, not all in one
@@ -10,16 +10,20 @@
 
 ---
 
-## Entry 1 – [Date]: Initial Plan
+## Entry 1 – [05/07/2026]: Initial Plan
 
 > Required. Write this before writing any code. Describe your plan: what you will
 > implement first, what parts you expect to be difficult, and how you plan to test.
 
-_Your entry here._
+Looking over torchbearer.py and the instructions for this project, I plant to
+incrememntally add specific functions, as well as add consistent logs to know that
+each helper function works efficiently it's individual goal. The first step I will
+take is refreshing myself on how to best utilize the different data types in Python,
+and then using those to build an accurate structure and outline for each.
 
 ---
 
-## Entry 2 – [Date]: [Short description]
+## Entry 2 – [05/10/2026]: [Short description]
 
 > Required. At least one entry must describe a bug, wrong assumption, or design change
 > you encountered. Describe what went wrong and how you resolved it.
@@ -28,13 +32,13 @@ _Your entry here._
 
 ---
 
-## Entry 3 – [Date]: [Short description]
+## Entry 3 – [05/11/2026]: [Short description]
 
 _Your entry here._
 
 ---
 
-## Entry 4 – [Date]: Post-Implementation Reflection
+## Entry 4 – [05/14/2026]: Post-Implementation Reflection
 
 > Required. Written after your implementation is complete. Describe what you would
 > change or improve given more time.
@@ -43,7 +47,7 @@ _Your entry here._
 
 ---
 
-## Final Entry – [Date]: Time Estimate
+## Final Entry – [05/14/2026]: Time Estimate
 
 > Required. Estimate minutes spent per part. Honesty is expected; accuracy is not graded.
 

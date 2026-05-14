@@ -2,8 +2,8 @@
 CS 460 – Algorithms: Final Programming Assignment
 The Torchbearer
 
-Student Name: ___________________________
-Student ID:   ___________________________
+Student Name: Luke Files
+Student ID:   130150641
 
 INSTRUCTIONS
 ------------
@@ -56,7 +56,14 @@ def select_sources(spawn, relics, exit_node):
 
     TODO
     """
-    pass
+    # set incase relics are at spawn
+    sources = []
+    sources.append(spawn)
+    
+    for r in relics:
+        sources.append(r)
+
+    return sources
 
 
 def run_dijkstra(graph, source):
@@ -75,7 +82,32 @@ def run_dijkstra(graph, source):
 
     TODO
     """
-    pass
+    distances = {}
+    for n in graph:
+        distances[n] = float('inf')
+
+    distances[source] = 0
+
+    # current minimum distance, node
+    priority_queue = [(0, source)]
+
+    while len(priority_queue) > 0:
+        # get the node with smallest distances
+        dist, u = heapq.heappop(priority_queue)
+
+        if dist > distances[u]:
+            continue
+
+        for neighbor in graph.get(u, []):
+            v = neighbor[0]
+            w = neighbor[1]
+
+            new_dist = dist[u + w]
+            if new_dist < distances[v]:
+                distances[v] = new_dist
+                heapq.heappush(priority_queue, (new_dist, v))
+    print(f"Distances from {source}: {distances}")
+    return distances
 
 
 def precompute_distances(graph, spawn, relics, exit_node):
@@ -95,7 +127,14 @@ def precompute_distances(graph, spawn, relics, exit_node):
 
     TODO
     """
-    pass
+    # distances : {source: {node, cost}}
+    dist_table = {}
+    sources = select_sources(spawn, relics, exit_node)
+
+    for node in sources:
+        results = run_dijkstra(graph, node)
+        dist_table[node] = results
+    return dist_table
 
 
 # =============================================================================

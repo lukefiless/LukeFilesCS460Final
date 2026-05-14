@@ -1,7 +1,7 @@
 # The Torchbearer
 
-**Student Name:** ___________________________
-**Student ID:** ___________________________
+**Student Name:** Luke Files
+**Student ID:** 130150641
 **Course:** CS 460 – Algorithms | Spring 2026
 
 > This README is your project documentation. Write it the way a developer would document
@@ -17,10 +17,10 @@
 > per question. Each bullet should be 1-2 sentences max.
 
 - **Why a single shortest-path run from S is not enough:**
-  _Your answer here._
+  We must visit all relics in M
 
 - **What decision remains after all inter-location costs are known:**
-  _Your answer here._
+  We must choose the shortest path from S to T that visits the nodes in M
 
 - **Why this requires a search over orders (one sentence):**
   _Your answer here._
@@ -35,8 +35,9 @@
 
 | Source Node Type | Why it is a source |
 |---|---|
-| _node type_ | _one-line reason_ |
-| _node type_ | _one-line reason_ |
+| spawn | We start here, therefore need the cost to reach the first relic |
+| relic | We must pick up all relics before we can exit                   |
+_| exit  | We have to exit in order to complete the goal                   |_
 
 ### Part 2b: Distance Storage
 
@@ -44,20 +45,20 @@
 
 | Property | Your answer |
 |---|---|
-| Data structure name | |
-| What the keys represent | |
-| What the values represent | |
-| Lookup time complexity | |
-| Why O(1) lookup is possible | |
+| Data structure name | Nested Hash Map |
+| What the keys represent | Source nodes and destinations |
+| What the values represent | The minimum path cost from a source to a destination |
+| Lookup time complexity | O(1) |
+| Why O(1) lookup is possible | Hashing has a constant access time regardless of the nodes |
 
 ### Part 2c: Precomputation Complexity
 
 > State the total complexity and show the arithmetic. Two to three lines max.
 
-- **Number of Dijkstra runs:** _your answer_
-- **Cost per run:** _your answer_
-- **Total complexity:** _your answer_
-- **Justification (one line):** _your answer_
+- **Number of Dijkstra runs:** $k + 1$
+- **Cost per run:** $O((|E| + |V|) \log |V|)$
+- **Total complexity:** $O(k \cdot (|E| + |V|) \log |V|)$
+- **Justification (one line):** Dijkstra executes once at the spawn and once at each relic to populate the nested distances.
 
 ---
 
@@ -72,23 +73,23 @@
 > Do not copy the invariant text from the spec.
 
 - **For nodes already finalized (in S):**
-  _Your answer here._
+  The distance stored in these nodes is guaranteed to be the absolute minimum cost possible from the starting point with no shorter path available.
 
 - **For nodes not yet finalized (not in S):**
-  _Your answer here._
+  The current distance represents the best path found so far that only uses finalized nodes as intermediates.
 
 ### Part 3b: Why Each Phase Holds
 
 > One to two bullets per phase. Maintenance must mention nonnegative edge weights.
 
 - **Initialization : why the invariant holds before iteration 1:**
-  _Your answer here._
+  Only the source nodes is at distance 0 with all others set to infinity, which is true because no other paths have been explored.
 
 - **Maintenance : why finalizing the min-dist node is always correct:**
-  _Your answer here._
+  All edge weights are nonnegative integersm any other path to this node with an unfinished vertex would be longer than the current.
 
 - **Termination : what the invariant guarantees when the algorithm ends:**
-  _Your answer here._
+  All reachable nodes have been moved into the finalized set, meaning every distance that we store is the true shortest.
 
 ### Part 3c: Why This Matters for the Route Planner
 

@@ -17,13 +17,13 @@
 > per question. Each bullet should be 1-2 sentences max.
 
 - **Why a single shortest-path run from S is not enough:**
-  We must visit all relics in M
+  _We must visit all relics in M._
 
 - **What decision remains after all inter-location costs are known:**
-  We must choose the shortest path from S to T that visits the nodes in M
+  _We must choose the shortest path from S to T that visits the nodes in M._
 
 - **Why this requires a search over orders (one sentence):**
-  _Your answer here._
+  _Since we want to find the path to the next node that uses the shortest distance, we want to search through each distance in ascending order._
 
 ---
 
@@ -35,9 +35,8 @@
 
 | Source Node Type | Why it is a source |
 |---|---|
-| spawn | We start here, therefore need the cost to reach the first relic |
-| relic | We must pick up all relics before we can exit                   |
-_| exit  | We have to exit in order to complete the goal                   |_
+| spawn | _We start here, therefore need the cost to reach the first relic_ |
+| relic | _We must pick up all relics before we can exit, and can travel from each relic_ |
 
 ### Part 2b: Distance Storage
 
@@ -45,11 +44,11 @@ _| exit  | We have to exit in order to complete the goal                   |_
 
 | Property | Your answer |
 |---|---|
-| Data structure name | Nested Hash Map |
-| What the keys represent | Source nodes and destinations |
-| What the values represent | The minimum path cost from a source to a destination |
-| Lookup time complexity | O(1) |
-| Why O(1) lookup is possible | Hashing has a constant access time regardless of the nodes |
+| Data structure name | _Nested Hash Map_ |
+| What the keys represent | _Source nodes and destinations_ |
+| What the values represent | _The minimum path cost from a source to a destination_ |
+| Lookup time complexity | _O(1)_ |
+| Why O(1) lookup is possible | _Hashing has a constant access time regardless of the nodes_ |
 
 ### Part 2c: Precomputation Complexity
 
@@ -58,7 +57,7 @@ _| exit  | We have to exit in order to complete the goal                   |_
 - **Number of Dijkstra runs:** $k + 1$
 - **Cost per run:** $O((|E| + |V|) \log |V|)$
 - **Total complexity:** $O(k \cdot (|E| + |V|) \log |V|)$
-- **Justification (one line):** Dijkstra executes once at the spawn and once at each relic to populate the nested distances.
+- **Justification (one line):** _Dijkstra executes once at the spawn and once at each relic to populate the nested distances._
 
 ---
 
@@ -73,29 +72,29 @@ _| exit  | We have to exit in order to complete the goal                   |_
 > Do not copy the invariant text from the spec.
 
 - **For nodes already finalized (in S):**
-  The distance stored in these nodes is guaranteed to be the absolute minimum cost possible from the starting point with no shorter path available.
+  _The distance stored in these nodes is guaranteed to be the absolute minimum cost possible from the starting point with no shorter path available._
 
 - **For nodes not yet finalized (not in S):**
-  The current distance represents the best path found so far that only uses finalized nodes as intermediates.
+  _The current distance represents the best path found so far that only uses finalized nodes as intermediates._
 
 ### Part 3b: Why Each Phase Holds
 
 > One to two bullets per phase. Maintenance must mention nonnegative edge weights.
 
 - **Initialization : why the invariant holds before iteration 1:**
-  Only the source nodes is at distance 0 with all others set to infinity, which is true because no other paths have been explored.
+  _Only the source nodes is at distance 0 with all others set to infinity, which is true because no other paths have been explored._
 
 - **Maintenance : why finalizing the min-dist node is always correct:**
-  All edge weights are nonnegative integersm any other path to this node with an unfinished vertex would be longer than the current.
+  _All edge weights are nonnegative integersm any other path to this node with an unfinished vertex would be longer than the current._
 
 - **Termination : what the invariant guarantees when the algorithm ends:**
-  All reachable nodes have been moved into the finalized set, meaning every distance that we store is the true shortest.
+  _All reachable nodes have been moved into the finalized set, meaning every distance that we store is the true shortest._
 
 ### Part 3c: Why This Matters for the Route Planner
 
 > One sentence connecting correct distances to correct routing decisions.
 
-_Your answer here._
+_If the distances in the table are incorrect, the search engine makes sub-optimal routing decisions along the way or might choose a path that causes the torchbearer to run out of fuel._
 
 ---
 

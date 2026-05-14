@@ -15,6 +15,12 @@
 > Required. Write this before writing any code. Describe your plan: what you will
 > implement first, what parts you expect to be difficult, and how you plan to test.
 
+NOTE: the commit dates and DEVLOG dates do not line up. I currently use a VPN for my
+job that has heavy DNS filtering, including blocking github. I regularly switch between
+workflows of work and school, so resulted to storing the files locally. I wanted to note
+this and make it clear so that it does not look like I am lying about the dates or miss points
+for a personal error that I had, rather than appearing to be deceitful in the pushes.
+
 Looking over torchbearer.py and the instructions for this project, I plant to
 incrememntally add specific functions, as well as add consistent logs to know that
 each helper function works efficiently it's individual goal. The first step I will
@@ -23,18 +29,23 @@ and then using those to build an accurate structure and outline for each.
 
 ---
 
-## Entry 2 – [05/10/2026]: [Short description]
+## Entry 2 – [05/10/2026]: Incorrect source selection
 
 > Required. At least one entry must describe a bug, wrong assumption, or design change
 > you encountered. Describe what went wrong and how you resolved it.
 
-_Your entry here._
+Upon adding some test print lines, I realized that my initial logic for select_sources was
+inaccurate. I found that I added all relic nodes, but omitted the spawn node. The search algorithm
+will need to know the first location and the cost from the spawn to the frst relic node. With
+Dijkstra never running from the spawn, an entry would be missing from my nested hash map that
+would cause the torchbearer to never take a step. The resolution was to add this node to the list.
 
 ---
 
-## Entry 3 – [05/11/2026]: [Short description]
+## Entry 3 – [05/11/2026]: Filled out README, did some time complexity research
 
-_Your entry here._
+I worked this evening to fill out the README for parts 2 and 3. Part of this process involved
+revisiting lecture notes to find the outline of computing the time complexity for this task.
 
 ---
 

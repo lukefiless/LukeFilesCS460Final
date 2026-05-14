@@ -31,10 +31,19 @@ def explain_problem():
     str
         Your Part 1 README answers, written as a string.
         Must match what you wrote in README Part 1.
-
-    TODO
     """
-    return "TODO"
+    explanation = """
+    - **Why a single shortest-path run from S is not enough:**
+    _We must visit all relics in M._
+
+    - **What decision remains after all inter-location costs are known:**
+    _We must choose the shortest path from S to T that visits the nodes in M._
+
+    - **Why this requires a search over orders (one sentence):**
+    _Since we want to find the path to the next node that uses the shortest distance, we want to search through each distance in ascending order._
+    """
+
+    return explanation
 
 
 # =============================================================================
@@ -53,8 +62,6 @@ def select_sources(spawn, relics, exit_node):
     -------
     list[node]
         No duplicates. Order does not matter.
-
-    TODO
     """
     # set incase relics are at spawn
     sources = []
@@ -79,8 +86,6 @@ def run_dijkstra(graph, source):
     dict[node, float]
         Minimum cost from source to every node in graph.
         Unreachable nodes map to float('inf').
-
-    TODO
     """
     distances = {}
     for n in graph:
@@ -102,11 +107,11 @@ def run_dijkstra(graph, source):
             v = neighbor[0]
             w = neighbor[1]
 
-            new_dist = dist[u + w]
+            new_dist = dist + w
             if new_dist < distances[v]:
                 distances[v] = new_dist
                 heapq.heappush(priority_queue, (new_dist, v))
-    print(f"Distances from {source}: {distances}")
+    # print(f"Distances from {source}: {distances}")
     return distances
 
 
@@ -124,8 +129,6 @@ def precompute_distances(graph, spawn, relics, exit_node):
     dict[node, dict[node, float]]
         Nested structure supporting dist_table[u][v] lookups
         for every source u your design requires.
-
-    TODO
     """
     # distances : {source: {node, cost}}
     dist_table = {}
@@ -148,10 +151,29 @@ def dijkstra_invariant_check():
     str
         Your Part 3 README answers, written as a string.
         Must match what you wrote in README Part 3.
-
-    TODO
     """
-    return "TODO"
+    explanation = """
+    ### Part 3a: What the Invariant Means
+    - **For nodes already finalized (in S):**
+    _The distance stored in these nodes is guaranteed to be the absolute minimum cost possible from the starting point with no shorter path available._
+
+    - **For nodes not yet finalized (not in S):**
+    _The current distance represents the best path found so far that only uses finalized nodes as intermediates._
+
+    ### Part 3b: Why Each Phase Holds
+    - **Initialization : why the invariant holds before iteration 1:**
+    _Only the source nodes is at distance 0 with all others set to infinity, which is true because no other paths have been explored._
+
+    - **Maintenance : why finalizing the min-dist node is always correct:**
+    _All edge weights are nonnegative integersm any other path to this node with an unfinished vertex would be longer than the current._
+
+    - **Termination : what the invariant guarantees when the algorithm ends:**
+    _All reachable nodes have been moved into the finalized set, meaning every distance that we store is the true shortest._
+
+    ### Part 3c: Why This Matters for the Route Planner
+    _If the distances in the table are incorrect, the search engine makes sub-optimal routing decisions along the way or might choose a path that causes the torchbearer to run out of fuel._
+    """
+    return explanation
 
 
 # =============================================================================
@@ -165,10 +187,15 @@ def explain_search():
     str
         Your Part 4 README answers, written as a string.
         Must match what you wrote in README Part 4.
-
-    TODO
     """
-    return "TODO"
+    explanation = """
+    - **The failure mode:** _The greedy makes optimal choices that lead to sub-optimal results without backtracking._
+    - **Counter-example setup:** _A graph where the distance from S to R1 is 5, S to R2 is 10, but R1 to R2 costs 100 and R2 to R1 costs 2._
+    - **What greedy picks:** _Greedy sees R1 as 5 and picks that, then choosing R2 next because R1 is already discovered for a total cost of 105._
+    - **What optimal picks:** _The optimal route considers all options and chooses to vistit R2 first at 10, then travels to R1 for a total cost of 12._
+    - **Why greedy loses:** _Greedy has to choose the 100-cost edge in order to finish the collection of visiting all relics._
+    """
+    return explanation
 
 
 # =============================================================================
@@ -192,10 +219,13 @@ def find_optimal_route(dist_table, spawn, relics, exit_node):
     tuple[float, list[node]]
         (minimum_fuel_cost, ordered_relic_list)
         Returns (float('inf'), []) if no valid route exists.
-
-    TODO
     """
-    pass
+    # container for best solution found so far: [best_cost, best_order]
+    best = [float('inf'), []]
+    relics_left = set(relics)
+
+    _explore(dist_table, spawn, relics_left, [], 0, exit_node, best)
+    return tuple(best)
 
 
 def _explore(dist_table, current_loc, relics_remaining, relics_visited_order,
@@ -220,14 +250,49 @@ def _explore(dist_table, current_loc, relics_remaining, relics_visited_order,
     None
         Updates best in place.
 
-    TODO
     Implement: base case, pruning, recursive case, backtracking.
 
     REQUIRED: Add a 1-2 sentence comment near your pruning condition
     explaining why it is safe (cannot skip the optimal solution).
     This comment is graded.
     """
-    pass
+    # PRUNING CONDITION
+    # This is safe to prune because edge weights are nonnegative so costs can only go up.
+    # Checking here allows us to maintain the current cheapest solution, while preventing wasting time.
+    if cost_so_far >= best[0]:
+        return
+    
+    # base case
+    if not relics_remaining:
+        # check cost from last relic to exit
+        exit_cost = dist_table[current_loc].get(exit_node, float('inf'))
+        total_cost = cost_so_far + exit_cost
+
+        if total_cost < best[0]:
+            best[0] = total_cost
+            best[1] = list(relics_visited_order) # copy list
+        return
+
+    # recursive case
+    for next in list(relics_remaining):
+        # use a list for safety
+        travel_cost = dist_table[current_loc].get(next, float('inf'))
+        
+        # node is unreachable, skip
+        if travel_cost == float('inf'):
+            continue
+        
+        # modify state
+        relics_remaining.remove(next)
+        relics_visited_order.append(next)
+
+        # recursively search
+        _explore(dist_table, next, relics_remaining, relics_visited_order,
+                 cost_so_far + travel_cost, exit_node, best)
+
+        # backtrack
+        relics_visited_order.pop()
+        relics_remaining.add(next)
 
 
 # =============================================================================
@@ -251,7 +316,9 @@ def solve(graph, spawn, relics, exit_node):
 
     TODO
     """
-    pass
+    dist_table = precompute_distances(graph, spawn, relics, exit_node)
+    result  = find_optimal_route(dist_table, spawn, relics, exit_node)
+    return result
 
 
 # =============================================================================

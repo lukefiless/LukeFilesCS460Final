@@ -54,7 +54,7 @@ revisiting lecture notes to find the outline of computing the time complexity fo
 > Required. Written after your implementation is complete. Describe what you would
 > change or improve given more time.
 
-_Your entry here._
+_Given more time, I would work to implement dynamic programming principles and have the search re-explore states multiple times via different paths. I could aso improve the pruning tactic. Rather than just doing a "best so far" check, I could improve the lower bound estimation through a minimum spanning tree._
 
 ---
 
@@ -64,12 +64,12 @@ _Your entry here._
 
 | Part | Estimated Hours |
 |---|---|
-| Part 1: Problem Analysis | |
-| Part 2: Precomputation Design | |
-| Part 3: Algorithm Correctness | |
-| Part 4: Search Design | |
-| Part 5: State and Search Space | |
-| Part 6: Pruning | |
-| Part 7: Implementation | |
-| README and DEVLOG writing | |
-| **Total** | |
+| Part 1: Problem Analysis | 20 |
+| Part 2: Precomputation Design | 90 |
+| Part 3: Algorithm Correctness | 30 |
+| Part 4: Search Design | 20 |
+| Part 5: State and Search Space | 60 |
+| Part 6: Pruning | 45 |
+| Part 7: Implementation | 30 |
+| README and DEVLOG writing | 60 |
+| **Total** | 355 mins, ~6 hours|

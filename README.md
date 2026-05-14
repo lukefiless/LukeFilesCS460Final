@@ -105,17 +105,17 @@ _If the distances in the table are incorrect, the search engine makes sub-optima
 > State the failure mode. Then give a concrete counter-example using specific node names
 > or costs (you may use the illustration example from the spec). Three to five bullets.
 
-- **The failure mode:** _Your answer here._
-- **Counter-example setup:** _Your answer here._
-- **What greedy picks:** _Your answer here._
-- **What optimal picks:** _Your answer here._
-- **Why greedy loses:** _Your answer here._
+- **The failure mode:** _The greedy makes optimal choices that lead to sub-optimal results without backtracking._
+- **Counter-example setup:** _A graph where the distance from S to R1 is 5, S to R2 is 10, but R1 to R2 costs 100 and R2 to R1 costs 2._
+- **What greedy picks:** _Greedy sees R1 as 5 and picks that, then choosing R2 next because R1 is already discovered for a total cost of 105._
+- **What optimal picks:** _The optimal route considers all options and chooses to vistit R2 first at 10, then travels to R1 for a total cost of 12._
+- **Why greedy loses:** _Greedy has to choose the 100-cost edge in order to finish the collection of visiting all relics._
 
 ### What the Algorithm Must Explore
 
 > One bullet. Must use the word "order."
 
-- _Your answer here._
+- _The algorithm must explore every possible order of relic collections to find the path with the minimum fuel cost._
 
 ---
 
@@ -128,9 +128,9 @@ _If the distances in the table are incorrect, the search engine makes sub-optima
 
 | Component | Variable name in code | Data type | Description |
 |---|---|---|---|
-| Current location | | | |
-| Relics already collected | | | |
-| Fuel cost so far | | | |
+| Current location | current_loc | node | the specific node torchbearer is currently at|
+| Relics already collected | relics_remanig | set | a set containing the relics yet to be seen |
+| Fuel cost so far | cost_so_far | float | the cumulative fuel spent from the spawn to current_loc |
 
 ### Part 5b: Data Structure for Visited Relics
 
@@ -138,18 +138,18 @@ _If the distances in the table are incorrect, the search engine makes sub-optima
 
 | Property | Your answer |
 |---|---|
-| Data structure chosen | |
-| Operation: check if relic already collected | Time complexity: |
-| Operation: mark a relic as collected | Time complexity: |
-| Operation: unmark a relic (backtrack) | Time complexity: |
-| Why this structure fits | |
+| Data structure chosen | Python Set |
+| Operation: check if relic already collected | Time complexity: O(1) |
+| Operation: mark a relic as collected | Time complexity: O(1) |
+| Operation: unmark a relic (backtrack) | Time complexity: O(1) |
+| Why this structure fits | The Python set allows us to efficiently track which relics are left and perform backtracking |
 
 ### Part 5c: Worst-Case Search Space
 
 > Two bullets.
 
-- **Worst-case number of orders considered:** _Your answer (in terms of k)._
-- **Why:** _One-line justification._
+- **Worst-case number of orders considered:** _O(k!)._
+- **Why:** _With k relics, there are k! possible orders we can look through, assuming we must check every possible._
 
 ---
 
@@ -159,23 +159,23 @@ _If the distances in the table are incorrect, the search engine makes sub-optima
 
 > Three bullets.
 
-- **What is tracked:** _Your answer here._
-- **When it is used:** _Your answer here._
-- **What it allows the algorithm to skip:** _Your answer here._
+- **What is tracked:** _The best variable stores a list where best[0] stores the minimum cost._
+- **When it is used:** _At the start of every \_explore call and updated when a cheaper option is found._
+- **What it allows the algorithm to skip:** _It skips any path hose cost is greater than the best completed._
 
 ### Part 6b: Lower Bound Estimation
 
 > Three bullets.
 
-- **What information is available at the current state:** _Your answer here._
-- **What the lower bound accounts for:** _Your answer here._
-- **Why it never overestimates:** _Your answer here._
+- **What information is available at the current state:** _The current state has cost\_so\_far and dist\_table for the remaining relics._
+- **What the lower bound accounts for:** _The minimum cost to reach the next relic._
+- **Why it never overestimates:** _With nonnegative edge weights, the total fuel cost can never be less than the current minimum._
 
 ### Part 6c: Pruning Correctness
 
 > One to two bullets. Explain why pruning is safe.
 
-- _Your answer here._
+- _As the torchbearer continues, the cost will only increase. If we know that our current cost\_so\_far exceeds best[0], visiting remaining relics cannot result in a lower cost._
 
 ---
 
@@ -183,4 +183,4 @@ _If the distances in the table are incorrect, the search engine makes sub-optima
 
 > Bullet list. If none beyond lecture notes, write that.
 
-- _Your references here._
+- _Lecture Notes_
